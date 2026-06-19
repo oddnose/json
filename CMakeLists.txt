@@ -11,6 +11,17 @@ set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_library(oddnose_json ${SOURCE_FILES})
 target_include_directories(oddnose_json PRIVATE src)
+target_include_directories(oddnose_json PRIVATE include)
+
+install(
+	TARGETS oddnose_json
+	LIBRARY DESTINATION lib
+	ARCHIVE DESTINATION lib
+)
+install(
+	DIRECTORY include/
+	DESTINATION include
+)
 
 enable_testing()
 add_subdirectory(test)
